@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package pt.tecnico.blockchainist.contract;
+
+// The following option causes top-level messages, enums, and services to be
+// defined at the package level, rather than inside an outer class named after
+// the .proto file.
+option java_multiple_files = true;
+
+message CreateWalletRequest {
+  string id = 1;
+  string userId = 2;
+  string walletId = 3;
+}
+
+message DeleteWalletRequest {
+  string id = 1;
+  string userId = 2;
+  string walletId = 3;
+}
+
+message TransferRequest {
+  string id = 1;
+  string src_userId = 2;
+  string src_walletId = 3;
+  string dst_walletId = 4;
+  uint64 value = 5;
+}
+
+message Transaction {
+  string id = 1;
+
+  oneof operation {
+    CreateWalletRequest create_wallet = 2;
+    DeleteWalletRequest delete_wallet = 3;
+    TransferRequest transfer = 4;
+  }
+}
+
+message Block {
+    int32 block_number = 1;
+    repeated Transaction transactions = 2;
+}
